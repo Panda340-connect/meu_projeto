@@ -1,4 +1,4 @@
-# Portal Inclusão Lúdica
+# Bem Viver
 
 ## Sobre o Projeto
 O Portal Inclusão Lúdica é uma plataforma digital desenvolvida para o acompanhamento da rotina e dos cuidados diários da população idosa. O sistema tem como objetivo auxiliar idosos, familiares e cuidadores na organização de medicamentos, consultas e atividades do dia a dia, além de disponibilizar informações sobre direitos, benefícios e serviços destinados à terceira idade, promovendo autonomia, qualidade de vida e inclusão digital.
