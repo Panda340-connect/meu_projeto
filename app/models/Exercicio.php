@@ -20,7 +20,6 @@ class Exercicio
         $stmt = $db->prepare("SELECT id_exercicio, nome, id_usuario, descricao, frequencia, duracao, data_exercicio, horario FROM exercicio WHERE id_exercicio = ?");
         $stmt->execute([$id]);
         $exercicio = $stmt->fetch(PDO::FETCH_ASSOC);
-
         return $exercicio ?: null;
     }
 
@@ -30,13 +29,13 @@ class Exercicio
         $stmt = $db->prepare("INSERT INTO exercicio (nome, id_usuario, descricao, frequencia, duracao, data_exercicio, horario) VALUES (?, ?, ?, ?, ?, ?, ?)");
 
         return $stmt->execute([
-            $dados['nome'],
-            $dados['id_usuario'],
-            $dados['descricao'],
-            $dados['frequencia'],
-            $dados['duracao'],
-            $dados['data_exercicio'],
-            $dados['horario'],
+            $dados['nome'] ?? '',
+            $dados['id_usuario'] ?? null,
+            $dados['descricao'] ?? '',
+            $dados['frequencia'] ?? '',
+            $dados['duracao'] ?? '',
+            $dados['data_exercicio'] ?? null,
+            $dados['horario'] ?? null,
         ]);
     }
 
@@ -46,13 +45,13 @@ class Exercicio
         $stmt = $db->prepare("UPDATE exercicio SET nome = ?, id_usuario = ?, descricao = ?, frequencia = ?, duracao = ?, data_exercicio = ?, horario = ? WHERE id_exercicio = ?");
 
         return $stmt->execute([
-            $dados['nome'],
-            $dados['id_usuario'],
-            $dados['descricao'],
-            $dados['frequencia'],
-            $dados['duracao'],
-            $dados['data_exercicio'],
-            $dados['horario'],
+            $dados['nome'] ?? '',
+            $dados['id_usuario'] ?? null,
+            $dados['descricao'] ?? '',
+            $dados['frequencia'] ?? '',
+            $dados['duracao'] ?? '',
+            $dados['data_exercicio'] ?? null,
+            $dados['horario'] ?? null,
             $id,
         ]);
     }
@@ -61,7 +60,6 @@ class Exercicio
     {
         $db = Database::connect();
         $stmt = $db->prepare("DELETE FROM exercicio WHERE id_exercicio = ?");
-
         return $stmt->execute([$id]);
     }
 }
