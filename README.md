@@ -42,15 +42,22 @@ O Portal Inclusão Lúdica é uma plataforma digital desenvolvida para o acompan
 
 ## Passo a Passo de Execução
 
-1. Configuração Inicial do Banco de Dados e Ambiente:
-   * Configurar os arquivos de conexão com o banco de dados conforme o padrão do projeto.
-   * Importar o script SQL contendo as 5 tabelas do sistema.
+## Passo a Passo de Execução (XAMPP)
 
-2. Estrutura MVC (Model-View-Controller):
-   * Models: Responsáveis pela comunicação com o banco de dados e regras de negócio.
-   * Controllers: Controlam o fluxo das requisições e a exibição das telas.
-   * Validators: Validam os campos de entrada dos formulários.
-   * Views: Interfaces visuais adaptadas para acessibilidade.
+1. Iniciar o XAMPP:
+   * Abra o XAMPP Control Panel e inicie os serviços Apache e MySQL.
 
-3. Controle de Versão (Git / GitHub):
-   * Realizar commits padronizados e descritivos para cada alteração no código.
+2. Colocar o projeto na pasta `htdocs`:
+   * Copie ou clone a pasta do projeto (`meu_projeto`) para dentro do diretório `htdocs` da instalação do XAMPP (exemplo: `C:\xampp\htdocs\meu_projeto`).
+
+3. Configurar e importar o banco de dados:
+   * Acesse `http://localhost/phpmyadmin` no navegador.
+   * Importe ou execute o script `database/database.sql` para criar o banco de dados e as 5 tabelas do sistema (`usuario`, `consulta`, `refeicao`, `medicamento` e `exercicio`).
+   * Caso o arquivo `config/database.php` ainda não exista, copie `config/database.example.php` para `config/database.php` e confira as credenciais de acesso (`host`, `dbname`, usuário `root` e senha).
+
+4. Executar o sistema no navegador:
+   * Acesse `http://localhost/meu_projeto/public` para abrir a aplicação.
+
+
+## Observação sobre Commits
+* Alguns commits de finalização das tarefas foram realizados por Brenda utilizando o computador de Adylla.
