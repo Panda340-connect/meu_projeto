@@ -51,3 +51,4 @@ CREATE TABLE IF NOT EXISTS exercicio (
     id_usuario INT NOT NULL,
     FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario) ON DELETE CASCADE
 );
+```[cite: 10, 11, 12]
