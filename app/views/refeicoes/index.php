@@ -1,4 +1,4 @@
-<<div class="d-flex justify-content-between align-items-center mb-3">
+<div class="d-flex justify-content-between align-items-center mb-3">
     <h3 class="titulo-boasvindas mb-0"><?= e($title ?? 'Refeições') ?></h3>
     <a href="<?= e(url('refeicao/create')) ?>" class="btn btn-success">Nova Refeição</a>
 </div>
