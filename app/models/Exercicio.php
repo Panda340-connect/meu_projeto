@@ -10,16 +10,43 @@ class Exercicio
     public static function all(): array
     {
         $db = Database::connect();
-        $stmt = $db->query("SELECT id_exercicio, nome, id_usuario, descricao, frequencia, duracao, data_exercicio, horario FROM exercicio ORDER BY id_exercicio DESC");
+        $sql = "SELECT
+                    e.id_exercicio,
+                    e.nome,
+                    e.id_usuario,
+                    u.nome AS nome_usuario,
+                    e.descricao,
+                    e.frequencia,
+                    e.duracao,
+                    e.data_exercicio,
+                    e.horario
+                FROM exercicio e
+                LEFT JOIN usuario u ON u.id_usuario = e.id_usuario
+                ORDER BY e.id_exercicio DESC";
+        $stmt = $db->query($sql);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public static function find(int $id): ?array
     {
         $db = Database::connect();
-        $stmt = $db->prepare("SELECT id_exercicio, nome, id_usuario, descricao, frequencia, duracao, data_exercicio, horario FROM exercicio WHERE id_exercicio = ?");
+        $sql = "SELECT
+                    e.id_exercicio,
+                    e.nome,
+                    e.id_usuario,
+                    u.nome AS nome_usuario,
+                    e.descricao,
+                    e.frequencia,
+                    e.duracao,
+                    e.data_exercicio,
+                    e.horario
+                FROM exercicio e
+                LEFT JOIN usuario u ON u.id_usuario = e.id_usuario
+                WHERE e.id_exercicio = ?";
+        $stmt = $db->prepare($sql);
         $stmt->execute([$id]);
         $exercicio = $stmt->fetch(PDO::FETCH_ASSOC);
+
         return $exercicio ?: null;
     }
 
@@ -29,13 +56,13 @@ class Exercicio
         $stmt = $db->prepare("INSERT INTO exercicio (nome, id_usuario, descricao, frequencia, duracao, data_exercicio, horario) VALUES (?, ?, ?, ?, ?, ?, ?)");
 
         return $stmt->execute([
-            $dados['nome'] ?? '',
-            $dados['id_usuario'] ?? null,
-            $dados['descricao'] ?? '',
-            $dados['frequencia'] ?? '',
-            $dados['duracao'] ?? '',
-            $dados['data_exercicio'] ?? null,
-            $dados['horario'] ?? null,
+            $dados['nome'],
+            $dados['id_usuario'],
+            $dados['descricao'],
+            $dados['frequencia'],
+            $dados['duracao'],
+            $dados['data_exercicio'],
+            $dados['horario'],
         ]);
     }
 
@@ -45,13 +72,13 @@ class Exercicio
         $stmt = $db->prepare("UPDATE exercicio SET nome = ?, id_usuario = ?, descricao = ?, frequencia = ?, duracao = ?, data_exercicio = ?, horario = ? WHERE id_exercicio = ?");
 
         return $stmt->execute([
-            $dados['nome'] ?? '',
-            $dados['id_usuario'] ?? null,
-            $dados['descricao'] ?? '',
-            $dados['frequencia'] ?? '',
-            $dados['duracao'] ?? '',
-            $dados['data_exercicio'] ?? null,
-            $dados['horario'] ?? null,
+            $dados['nome'],
+            $dados['id_usuario'],
+            $dados['descricao'],
+            $dados['frequencia'],
+            $dados['duracao'],
+            $dados['data_exercicio'],
+            $dados['horario'],
             $id,
         ]);
     }
@@ -60,6 +87,7 @@ class Exercicio
     {
         $db = Database::connect();
         $stmt = $db->prepare("DELETE FROM exercicio WHERE id_exercicio = ?");
+
         return $stmt->execute([$id]);
     }
 }
