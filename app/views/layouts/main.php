@@ -3,7 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= e($title ?? 'Bem Viver - Agenda Digital do Idoso') ?></title>
+    <?php
+    $uriAtual = $_SERVER['REQUEST_URI'] ?? '';
+    $ehPaginaInicial = !preg_match('#/(usuario|consulta|medicamento|refeicao|exercicio)#i', $uriAtual);
+    ?>
+    <title><?= e($ehPaginaInicial ? 'Início - Bem Viver' : ($title ?? 'Bem Viver - Agenda Digital do Idoso')) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
@@ -101,7 +105,7 @@
             <div class="collapse navbar-collapse" id="menuBemViver">
                 <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
                     <li class="nav-item"><a class="nav-link" href="<?= url('') ?>">INÍCIO</a></li>
-                    <li class="nav-item"><a class="nav-link" href="<?= url('refeicao/index') ?>">MINHA AGENDA</a></li>
+                    <li class="nav-item"><a class="nav-link" href="<?= url('refeicao/index') ?>">REFEIÇÕES</a></li>
                     <li class="nav-item"><a class="nav-link" href="<?= url('medicamento/index') ?>">MEDICAMENTOS</a></li>
                     <li class="nav-item"><a class="nav-link" href="<?= url('consulta/index') ?>">CONSULTAS</a></li>
                     <li class="nav-item"><a class="nav-link" href="<?= url('exercicio/index') ?>">EXERCÍCIOS</a></li>
@@ -111,23 +115,16 @@
                 <div class="d-flex align-items-center gap-2 text-white">
                     <button type="button" onclick="alterarFonte(1)" class="btn btn-outline-light btn-sm fw-bold px-2">A+</button>
                     <button type="button" onclick="alterarFonte(-1)" class="btn btn-outline-light btn-sm fw-bold px-2">A-</button>
-                    <span class="ms-2 fw-semibold">Olá, Maria!</span>
-                    <a href="<?= url('') ?>" class="btn btn-warning btn-sm fw-bold text-white px-3" style="background-color: #e69500; border: none;">SAIR</a>
                 </div>
             </div>
         </div>
     </nav>
 
     <main class="container py-4">
-        <?php
-        $uriAtual = $_SERVER['REQUEST_URI'] ?? '';
-        $ehPaginaInicial = !preg_match('#/(usuario|consulta|medicamento|refeicao|exercicio)#i', $uriAtual);
-        ?>
-
         <?php if ($ehPaginaInicial): ?>
             <!-- Tela Inicial de Boas-Vindas (abre em localhost/meu_projeto/) -->
             <div class="mb-4">
-                <h1 class="titulo-boasvindas display-6">Olá, Maria! Bem-vinda ao Bem Viver.</h1>
+                <h1 class="titulo-boasvindas display-6">Bem-vindo ao Bem Viver!</h1>
                 <p class="text-secondary fs-5 mb-0">Organize sua rotina de forma simples e segura.</p>
             </div>
 
